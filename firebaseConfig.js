@@ -1,17 +1,17 @@
-import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore"; // Database ke liye import kiya
-// Nayi imports local storage ke liye
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { initializeApp } from "firebase/app";
 import { getReactNativePersistence, initializeAuth } from 'firebase/auth';
-// Aapki app ki Firebase configuration
+import { getFirestore } from "firebase/firestore";
+
+// ✅ Ab keys direct file mein nahi hain, balke .env se aa rahi hain
 const firebaseConfig = {
-  apiKey: "AIzaSyCpXSCV8pZUVgJE_aaf2e_iC7o9U9idEF8",
-  authDomain: "flex-and-fit-gym.firebaseapp.com",
-  projectId: "flex-and-fit-gym",
-  storageBucket: "flex-and-fit-gym.firebasestorage.app",
-  messagingSenderId: "471387482949",
-  appId: "1:471387482949:web:a8c2cab264a42bfa03ec2c",
-  measurementId: "G-J4R5EV2184"
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
+  measurementId: process.env.EXPO_PUBLIC_FIREBASE_MEASUREMENT_ID
 };
 
 const app = initializeApp(firebaseConfig);
@@ -23,4 +23,6 @@ const auth = initializeAuth(app, {
 
 const db = getFirestore(app);
 
-export { auth, db };
+// Maine 'app' ko bhi export kar diya hai kyunke ReCAPTCHA ko iski zarurat hoti hai
+export { app, auth, db };
+

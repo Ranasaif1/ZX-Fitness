@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# Local Environment variables (Yeh GitHub par nahi jayegi)
+.env
